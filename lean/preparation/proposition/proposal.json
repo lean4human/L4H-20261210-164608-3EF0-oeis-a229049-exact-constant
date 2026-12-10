@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For each natural number $n$, define\n$$\na_n=\\sum_{k=0}^{n}\\prod_{j=0}^{5}\\binom{n+jk}{k}.\n$$",
+      "id": "sequence-definition",
+      "lean_fragment": "private def a229049Term (n : ℕ) : ℕ :=\n  ∑ k ∈ range (n + 1), ∏ j ∈ range 6, (n + j * k).choose k",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "P(d)=(d-1)^6-46656d^5",
+      "id": "growth-polynomial",
+      "lean_fragment": "private def a229049GrowthPoly (d : ℝ) : ℝ :=\n  (d - 1)^6 - 46656 * d^5",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\begin{aligned}\nQ(r)={}&231928233984r^{12}-43486543872r^{10}-43694161920r^8\\\\\n&+8414167040r^6+1199808000r^4+521166720r^2-141420761.\n\\end{aligned}",
+      "id": "constant-polynomial",
+      "lean_fragment": "private def a229049SquaredPoly (z : ℝ) : ℝ :=\n  231928233984*z^6 - 43486543872*z^5 - 43694161920*z^4 + 8414167040*z^3 +\n    1199808000*z^2 + 521166720*z - 141420761\n\nprivate def a229049LimitPoly (r : ℝ) : ℝ :=\n  a229049SquaredPoly (r^2)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove that $P$ has exactly one real root $d>1$",
+      "id": "growth-root",
+      "lean_fragment": "(∃! d : ℝ, 1 < d ∧ a229049GrowthPoly d = 0)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "and that $Q$ has exactly one positive real root $r$.",
+      "id": "constant-root",
+      "lean_fragment": "(∃! r : ℝ, 0 < r ∧ a229049LimitPoly r = 0)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every pair $d,r$ satisfying these root conditions, prove that\n$$\n\\lim_{\\substack{n\\to\\infty\\\\ n\\in\\mathbb{N}}}\\frac{n^{5/2}a_n}{d^n}=\\frac{r}{\\pi^{5/2}}.",
+      "id": "normalized-limit",
+      "lean_fragment": "∀ d r : ℝ, 1 < d → a229049GrowthPoly d = 0 → 0 < r → a229049LimitPoly r = 0 →\n    Tendsto (fun n : ℕ => (n : ℝ) ^ (5 / 2 : ℝ) * (a229049Term n : ℝ) / d ^ n)\n      atTop (𝓝 (r / Real.pi ^ (5 / 2 : ℝ)))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-7244457cec82f81a6e0fd9bd413540e645672f66",
+  "reading": {
+    "en": {
+      "contribution": "The frozen statement specifies the admissible growth and coefficient roots by existence and uniqueness and asks for the normalized limit for every admissible pair along the natural numbers.",
+      "credit": "Paul D. Hanna authored the OEIS entry. Vaclav Kotesovec recorded the growth equation and asymptotic scale on 23 September 2013. Le Duy Phuc conjectured the exact coefficient on 27 November 2026. Trureturing supplies the later Lean theorem.",
+      "motivation": "The six binomial factors share a summation index. The OEIS asymptotic gives the exponential growth and the power of the index, and Phuc conjectures the exact coefficient in that scale.",
+      "statement": "For each natural number $n$, define\n$$\na_n=\\sum_{k=0}^{n}\\prod_{j=0}^{5}\\binom{n+jk}{k}.\n$$\nLet\n$$\nP(d)=(d-1)^6-46656d^5\n$$\nand\n$$\n\\begin{aligned}\nQ(r)={}&231928233984r^{12}-43486543872r^{10}-43694161920r^8\\\\\n&+8414167040r^6+1199808000r^4+521166720r^2-141420761.\n\\end{aligned}\n$$\nProve that $P$ has exactly one real root $d>1$ and that $Q$ has exactly one positive real root $r$. For every pair $d,r$ satisfying these root conditions, prove that\n$$\n\\lim_{\\substack{n\\to\\infty\\\\ n\\in\\mathbb{N}}}\\frac{n^{5/2}a_n}{d^n}=\\frac{r}{\\pi^{5/2}}.\n$$",
+      "title": "Le Duy Phuc’s exact leading constant conjecture for OEIS A229049"
+    },
+    "zh": {
+      "contribution": "冻结命题要求证明指定分支上的两个根各自存在且唯一，并对每一对符合条件的根证明沿全部自然数下标的归一化极限。",
+      "credit": "Paul D. Hanna 是 OEIS 条目的作者。Vaclav Kotesovec 于 2013 年 9 月 23 日记录增长方程和渐近尺度。Le Duy Phuc 于 2026 年 11 月 27 日提出精确系数猜想，后续 Lean 定理由 Trureturing 提供。",
+      "motivation": "六个二项式系数共用同一个求和指标。OEIS 条目给出指数增长率和下标的幂次，Le Duy Phuc 在这一尺度下猜测了精确系数。",
+      "statement": "对每个自然数 $n$，定义\n$$\na_n=\\sum_{k=0}^{n}\\prod_{j=0}^{5}\\binom{n+jk}{k}.\n$$\n令\n$$\nP(d)=(d-1)^6-46656d^5\n$$\n以及\n$$\n\\begin{aligned}\nQ(r)={}&231928233984r^{12}-43486543872r^{10}-43694161920r^8\\\\\n&+8414167040r^6+1199808000r^4+521166720r^2-141420761.\n\\end{aligned}\n$$\n证明 $P$ 恰有一个大于 $1$ 的实根 $d$，且 $Q$ 恰有一个正实根 $r$。证明对于每一对满足这些条件的根 $d,r$，都有\n$$\n\\lim_{\\substack{n\\to\\infty\\\\ n\\in\\mathbb{N}}}\\frac{n^{5/2}a_n}{d^n}=\\frac{r}{\\pi^{5/2}}.\n$$",
+      "title": "Le Duy Phuc 关于 OEIS A229049 渐近首项常数精确值的猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-164608-3EF0-oeis-a229049-exact-constant",
+  "review_scope": {
+    "boundary_cases": "The sum includes k equal to zero and n and the product includes j equal to zero and five. At n equal to zero its value is one. The strict branch inequalities exclude d equal to one and r equal to zero, and d greater than one gives a nonzero denominator.",
+    "correspondence": {
+      "conclusion": "The Lean proposition requires exactly one real root in each specified branch as its first two conjuncts. Its third conjunct gives the normalized real limit for every pair satisfying both branch conditions.",
+      "correspondence": "The first formula of OEIS defines the same natural-valued sequence. Dividing the asymptotic scale out of the formula and taking the limit recovers Phuc’s conjectured coefficient, and positivity makes the ratio and normalized-limit formulations equivalent.",
+      "definitions": "The finite ranges enumerate k from zero through n and j from zero through five. The growth polynomial is the OEIS equation in shifted-power form. The coefficient polynomial substitutes the square of r into a sextic and preserves all seven signed terms.",
+      "hypotheses": "The definition takes each n in the natural numbers. The limit binds real d and r and assumes that d exceeds one and is a growth root and that r is positive and is a coefficient root.",
+      "reviewer": "site-review-grV1lV5ZqFDUAKWyLLfQ26H4vN85LXd6MXVstuuGhZQ",
+      "scope": "The target supports the selected roots of the cited asymptotic and the exact constant. Hanna is the entry author, Kotesovec supplied the scale and Phuc proposed the constant. Bala’s separate assertion concerns formal-series integrality.",
+      "source_statement": "OEIS A229049, FORMULA, entries at HTML lines 241, 245 and 247 give the six-factor sum, growth equation and asymptotic scale, and exact coefficient conjecture. The frozen README states the real root branches and the equivalent limit."
+    },
+    "dependencies": "The frozen target uses Mathlib finite ranges, natural binomial coefficients, real powers and filters. The source uses the displayed six-factor formula and preceding asymptotic entry. The proof wrapper imports the separately pinned Trureturing module.",
+    "domains": "The sequence and both finite indices are natural. The polynomials, their roots, the normalized values and the limit are real. Only the base of the numerator power is coerced from the natural index, and the exponent five halves is real.",
+    "nonvacuity": "Each unique-existence conjunct supplies a root satisfying its strict inequality and polynomial equation. Together they supply an admissible pair for the universal limit.",
+    "preparer": "site-publication-7244457cec82f81a6e0fd9bd413540e645672f66",
+    "reviewer": "site-review-grV1lV5ZqFDUAKWyLLfQ26H4vN85LXd6MXVstuuGhZQ",
+    "source_sha256": "f9bec0e5c37609ca854946da05311a6fe6dd36b738f6281b884e881c18c7c45e",
+    "target_digest": "d44766185548a33a9c263d4046c65cc543368790a3352406904f22a07706023c"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Le Duy Phuc"
+    ],
+    "locator": "FORMULA, Le Duy Phuc’s entry beginning “Conjecture: in the asymptotic formula above”. The first formula defines the sequence, and the preceding Vaclav Kotesovec entry specifies its growth rate and asymptotic scale.",
+    "path": "README.md",
+    "prior_credit": "Vaclav Kotesovec gave the growth equation, asymptotic scale and a decimal estimate of the leading coefficient on 23 September 2013. Le Duy Phuc conjectured its exact algebraic expression on 27 November 2026. The cited Trureturing theorem proves the limit and the existence and uniqueness of both roots on the specified real branches.",
+    "revision": "7244457cec82f81a6e0fd9bd413540e645672f66",
+    "sha256": "f9bec0e5c37609ca854946da05311a6fe6dd36b738f6281b884e881c18c7c45e"
+  },
+  "source_digest": "f9bec0e5c37609ca854946da05311a6fe6dd36b738f6281b884e881c18c7c45e",
+  "sources": {
+    "README.md": {
+      "sha256": "f9bec0e5c37609ca854946da05311a6fe6dd36b738f6281b884e881c18c7c45e"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen Filter Finset\nopen scoped Topology\n\nprivate def a229049Term (n : ℕ) : ℕ :=\n  ∑ k ∈ range (n + 1), ∏ j ∈ range 6, (n + j * k).choose k\n\nprivate def a229049GrowthPoly (d : ℝ) : ℝ :=\n  (d - 1)^6 - 46656 * d^5\n\nprivate def a229049SquaredPoly (z : ℝ) : ℝ :=\n  231928233984*z^6 - 43486543872*z^5 - 43694161920*z^4 + 8414167040*z^3 +\n    1199808000*z^2 + 521166720*z - 141420761\n\nprivate def a229049LimitPoly (r : ℝ) : ℝ :=\n  a229049SquaredPoly (r^2)\n\ndef wishpool_target_prop : Prop :=\n  (∃! d : ℝ, 1 < d ∧ a229049GrowthPoly d = 0) ∧\n  (∃! r : ℝ, 0 < r ∧ a229049LimitPoly r = 0) ∧\n  ∀ d r : ℝ, 1 < d → a229049GrowthPoly d = 0 → 0 < r → a229049LimitPoly r = 0 →\n    Tendsto (fun n : ℕ => (n : ℝ) ^ (5 / 2 : ℝ) * (a229049Term n : ℝ) / d ^ n)\n      atTop (𝓝 (r / Real.pi ^ (5 / 2 : ℝ)))\n",
+    "state": "preparing",
+    "target_digest": "d44766185548a33a9c263d4046c65cc543368790a3352406904f22a07706023c"
+  },
+  "target_id": "proposition"
+}
