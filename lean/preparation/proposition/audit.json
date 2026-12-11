@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At n equal to zero the sole summand is the product of six copies of choose zero zero, which equals one. Both the j equal to zero factor and the j equal to five factor are present.",
+      "clause": "sequence-definition",
+      "conclusion": "The result is a natural number obtained by multiplying six natural binomial coefficients for each k and summing over the inclusive range.",
+      "definitions": "The j-th factor is Nat.choose (n + j * k) k. Expanding j from zero through five yields the six factors printed in the first OEIS formula.",
+      "dependencies": "This matches the first OEIS FORMULA entry at archived HTML line 241 and the offset zero at line 184. Lean uses Finset.range and Nat.choose.",
+      "hypotheses": "The sequence has no side condition on the natural argument n. Within the sum, the definition enforces k at most n by range (n + 1).",
+      "nonvacuity": "For every natural n the sum includes k equal to zero, whose six factors are all one. The definition applies from n equal to zero onward.",
+      "quantifiers": "The definition takes each n in the natural numbers and ranges over every natural k from zero through n and every j from zero through five.",
+      "scope_and_credit": "This is the sequence definition in the OEIS entry authored by Paul D. Hanna. It supplies the input to the later asymptotic and coefficient claims.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At d equal to one the value is negative 46656, so this endpoint is outside the selected root predicate by both the equation and strict inequality.",
+      "clause": "growth-polynomial",
+      "conclusion": "The zero equation of Lean’s a229049GrowthPoly is exactly the expanded growth equation printed in Kotesovec’s asymptotic entry.",
+      "definitions": "Expanding (d minus one) to the sixth power gives coefficient negative six on degree five. Subtracting 46656 times d to the fifth gives negative 46662, with all other coefficients unchanged.",
+      "dependencies": "The growth equation at OEIS FORMULA archived HTML line 245 is the source. Its equality to the frozen expression follows by expanding the sixth power.",
+      "hypotheses": "The polynomial is defined on all real inputs. A branch assumption is needed only for the existence and uniqueness assertion about its zeros.",
+      "nonvacuity": "The expression has real values for all d, and the separate growth-root conjunct requires a zero in the admissible interval.",
+      "quantifiers": "The polynomial is defined for every real argument d. The restriction d greater than one appears when its root is selected.",
+      "scope_and_credit": "Kotesovec supplies the growth equation and its numerical growth constant. Phuc’s later conjecture specifies the coefficient in that same asymptotic.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The constant term at r equal to zero is negative 141420761. The even powers give the same value at opposite real arguments, so the positive branch matters.",
+      "clause": "constant-polynomial",
+      "conclusion": "The square substitution in a229049LimitPoly implements Q exactly. Setting that definition equal to zero imposes Phuc’s algebraic equation.",
+      "definitions": "Substituting z equal to r squared gives exponents 12, 10, 8, 6, 4, 2 and 0, with signed coefficients 231928233984, -43486543872, -43694161920, 8414167040, 1199808000, 521166720 and -141420761 in order.",
+      "dependencies": "The seven signed terms are from Phuc’s OEIS FORMULA entry at archived HTML line 247. Lean uses real multiplication, subtraction and natural powers.",
+      "hypotheses": "No sign or root condition is necessary to evaluate the polynomial. Strict positivity and the zero equation are imposed together for the coefficient root.",
+      "nonvacuity": "The polynomial is a real-valued expression, and the positive-root existence obligation explicitly requires a real witness.",
+      "quantifiers": "The polynomial is defined for all real r. The later coefficient-root assertion selects only strictly positive arguments.",
+      "scope_and_credit": "Le Duy Phuc proposed this polynomial characterization for the scaled leading coefficient and reported agreement with 510 digits.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The strict cutoff excludes one and all smaller real arguments. The proof obligation concerns uniqueness within the specified branch.",
+      "clause": "growth-root",
+      "conclusion": "The first conjunct requires a real witness for the growth-root predicate and equality of every other witness of that same predicate to it.",
+      "definitions": "An admissible d satisfies one less than d and a229049GrowthPoly d equal to zero, the shifted form of Kotesovec’s expanded equation.",
+      "dependencies": "The clause depends on the frozen a229049GrowthPoly and on the branch identified by Kotesovec’s decimal and growth equation at OEIS line 245.",
+      "hypotheses": "The root assertion is unconditional. Its strict branch predicate selects the growth factor identified numerically as approximately 46661.9996785484656481246 in the OEIS entry.",
+      "nonvacuity": "The exists-unique syntax commits to an actual growth root greater than one and therefore supplies an input for the universal limit.",
+      "quantifiers": "The unique-existence binder ranges over the real numbers. Its predicate conjoins the strict inequality with the growth equation.",
+      "scope_and_credit": "Kotesovec recorded the selected growth root. The frozen statement makes existence and branch uniqueness explicit, and the pinned Trureturing theorem proves both.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The condition excludes zero and negative real roots. Because the polynomial is even, the positive criterion also fixes the sign of the limit.",
+      "clause": "constant-root",
+      "conclusion": "The second conjunct requires a positive real root and proves that any two witnesses in this branch are the same.",
+      "definitions": "An admissible r satisfies zero less than r and a229049LimitPoly r equal to zero, using Phuc’s polynomial with its even powers.",
+      "dependencies": "The predicate uses the frozen a229049LimitPoly and the positive real root described in Phuc’s OEIS FORMULA entry at HTML line 247.",
+      "hypotheses": "The clause is unconditional and its root predicate imposes exactly the real positive branch stated in the OEIS contribution.",
+      "nonvacuity": "Unique existence supplies an actual positive witness. Since pi is positive, dividing that witness by pi to the power five halves gives a nonzero leading coefficient.",
+      "quantifiers": "The exists-unique binder ranges over the real numbers and its predicate requires strict positivity together with the polynomial equation.",
+      "scope_and_credit": "Phuc specified the positive root and approximate value. The Lean target spells out existence and uniqueness, both covered by the pinned Trureturing theorem.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Every natural index occurs in the sequence domain. The initial term at zero does not affect atTop, and the denominator is positive for every index when d exceeds one.",
+      "clause": "normalized-limit",
+      "conclusion": "The normalized sequence tends to r divided by pi to the power five halves, the exact c in Kotesovec’s asymptotic scale as conjectured by Phuc.",
+      "definitions": "Lean coerces n and a229049Term n to the reals, uses real five-halves powers of n and pi, and divides the numerator by d to the natural power n.",
+      "dependencies": "This uses the finite-sum definition, both root predicates, real powers and Tendsto atTop. The scale and coefficient correspond to OEIS archived HTML lines 245 and 247.",
+      "hypotheses": "The four implications require d greater than one, its growth equation, r strictly positive and its coefficient equation, as in the two root predicates.",
+      "nonvacuity": "The first two conjuncts supply an admissible pair. Positivity of d, r and pi also makes the leading asymptotic coefficient and scale nonzero for positive indices.",
+      "quantifiers": "The third conjunct binds every pair d and r over the reals and takes the limit through the entire natural index at the filter atTop.",
+      "scope_and_credit": "Kotesovec recorded the scale and Phuc proposed the value of the coefficient. The pinned Trureturing result supplies the complete positive-direction limit for the frozen target.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "6e15d3a70607c783bf193826e515616e8bd82c39a0fec5f8f8f2c6898d33501f",
+  "repository": "lean4human/L4H-20261210-164608-3EF0-oeis-a229049-exact-constant",
+  "reviewer_operation": "site-review-grV1lV5ZqFDUAKWyLLfQ26H4vN85LXd6MXVstuuGhZQ",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen README’s sequence, two polynomials, two branch-specific existence and uniqueness claims, and all-natural-index limit each have exact source and Lean anchors. They agree with the OEIS A229049 FORMULA sequence at archived HTML line 241, Kotesovec’s asymptotic and growth equation at line 245, and Phuc’s conjectured positive-root coefficient at line 247. The branch assertions make the root selections explicit. The adjacent coefficient integrality assertion by Peter Bala at line 249 is a different formal-power-series question.",
+  "source_digest": "f9bec0e5c37609ca854946da05311a6fe6dd36b738f6281b884e881c18c7c45e",
+  "target_id": "proposition"
+}

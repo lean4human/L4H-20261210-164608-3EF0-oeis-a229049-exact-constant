@@ -24,6 +24,30 @@
           "value": "该猜想精确确定了六个二项式系数乘积之和的渐近首项 $d^n/n^{5/2}$ 的系数。"
         }
       },
+      "review": {
+        "boundary_cases": "The sum includes k equal to zero and n and the product includes j equal to zero and five. At n equal to zero its value is one. The strict branch inequalities exclude d equal to one and r equal to zero, and d greater than one gives a nonzero denominator.",
+        "correspondence": {
+          "conclusion": "The Lean proposition requires exactly one real root in each specified branch as its first two conjuncts. Its third conjunct gives the normalized real limit for every pair satisfying both branch conditions.",
+          "correspondence": "The first formula of OEIS defines the same natural-valued sequence. Dividing the asymptotic scale out of the formula and taking the limit recovers Phuc’s conjectured coefficient, and positivity makes the ratio and normalized-limit formulations equivalent.",
+          "definitions": "The finite ranges enumerate k from zero through n and j from zero through five. The growth polynomial is the OEIS equation in shifted-power form. The coefficient polynomial substitutes the square of r into a sextic and preserves all seven signed terms.",
+          "hypotheses": "The definition takes each n in the natural numbers. The limit binds real d and r and assumes that d exceeds one and is a growth root and that r is positive and is a coefficient root.",
+          "reviewer": "site-review-grV1lV5ZqFDUAKWyLLfQ26H4vN85LXd6MXVstuuGhZQ",
+          "scope": "The target supports the selected roots of the cited asymptotic and the exact constant. Hanna is the entry author, Kotesovec supplied the scale and Phuc proposed the constant. Bala’s separate assertion concerns formal-series integrality.",
+          "source_statement": "OEIS A229049, FORMULA, entries at HTML lines 241, 245 and 247 give the six-factor sum, growth equation and asymptotic scale, and exact coefficient conjecture. The frozen README states the real root branches and the equivalent limit."
+        },
+        "dependencies": "The frozen target uses Mathlib finite ranges, natural binomial coefficients, real powers and filters. The source uses the displayed six-factor formula and preceding asymptotic entry. The proof wrapper imports the separately pinned Trureturing module.",
+        "domains": "The sequence and both finite indices are natural. The polynomials, their roots, the normalized values and the limit are real. Only the base of the numerator power is coerced from the natural index, and the exponent five halves is real.",
+        "evidence": {
+          "audit_sha256": "8511aa07b13005350fe086892c712077ddedb2859eeaa6ee8e7370ff618ac76f",
+          "owner_pull_request": 1,
+          "proposal_sha256": "6e15d3a70607c783bf193826e515616e8bd82c39a0fec5f8f8f2c6898d33501f"
+        },
+        "nonvacuity": "Each unique-existence conjunct supplies a root satisfying its strict inequality and polynomial equation. Together they supply an admissible pair for the universal limit.",
+        "preparer": "site-publication-7244457cec82f81a6e0fd9bd413540e645672f66",
+        "reviewer": "site-review-grV1lV5ZqFDUAKWyLLfQ26H4vN85LXd6MXVstuuGhZQ",
+        "source_sha256": "f9bec0e5c37609ca854946da05311a6fe6dd36b738f6281b884e881c18c7c45e",
+        "target_digest": "d44766185548a33a9c263d4046c65cc543368790a3352406904f22a07706023c"
+      },
       "source": {
         "authors": [
           "Le Duy Phuc"
@@ -34,7 +58,7 @@
         "revision": "7244457cec82f81a6e0fd9bd413540e645672f66",
         "sha256": "f9bec0e5c37609ca854946da05311a6fe6dd36b738f6281b884e881c18c7c45e"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "d44766185548a33a9c263d4046c65cc543368790a3352406904f22a07706023c"
     }
   }
